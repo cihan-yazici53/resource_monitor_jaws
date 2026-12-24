@@ -1,0 +1,71 @@
+:function RMHandleSummary
+:Synopsis Presents used RAM and average processor load. Press twice to copy to clipboard.
+:Category Resource Monitor
+
+:function RMHandleProcessor
+:Synopsis Presents average processor load and per-core load. Press twice to copy to clipboard.
+:Category Resource Monitor
+
+:function RMHandleMemory
+:Synopsis Presents used and total space for physical and virtual RAM. Press twice to copy to clipboard.
+:Category Resource Monitor
+
+:function RMHandleDrives
+:Synopsis Presents used and total space of fixed, removable, and network drives. Press twice to copy to clipboard.
+:Category Resource Monitor
+
+:function RMHandleWifi
+:Synopsis Announces wireless network SSID, signal strength, and security type. Press twice to copy to clipboard.
+:Category Resource Monitor
+
+:function RMHandleOsVersion
+:Synopsis Announces Windows version, architecture, and build number. Press twice to copy to clipboard.
+:Category Resource Monitor
+
+:function RMHandleUptime
+:Synopsis Announces system uptime. Press twice to copy to clipboard.
+:Category Resource Monitor
+
+:function RMHandleGpu
+:Synopsis Announces GPU usage and temperature. Press twice to copy to clipboard.
+:Category Resource Monitor
+
+:function RMHandleGpuMemory
+:Synopsis Announces GPU memory (VRAM) usage. Press twice to copy to clipboard.
+:Category Resource Monitor
+
+:function RMHandleExitLayer
+:Synopsis Exits the Resource Monitor command layer.
+:Category Resource Monitor
+
+:function RMHandleLayerHelp
+:Synopsis Announces available Resource Monitor command layer keys.
+:Category Resource Monitor
+
+:function RMHandleOpenSettings
+:Synopsis Opens the Resource Monitor settings menu.
+:Category Resource Monitor
+
+:function RMHandleOpenDashboard
+:Synopsis Opens the Resource Monitor dashboard dialog listing all live system resources. Press Enter on any item to copy its details to the clipboard.
+:Category Resource Monitor
+
+:function RMHandleNetwork
+:Synopsis Announces wired or active network adapter, link speed, IP, and live traffic. Press twice to copy to clipboard.
+:Category Resource Monitor
+
+:function RMHandlePower
+:Synopsis Announces battery percentage, charging state, remaining time, and active power plan. Press twice to copy to clipboard.
+:Category Resource Monitor
+
+:function RMHandleTopProcesses
+:Synopsis Announces top 3 RAM and CPU consuming applications. Press twice to copy to clipboard.
+:Category Resource Monitor
+
+:function RMHandleHardwareTemps
+:Synopsis Announces GPU and available system hardware temperatures. Press twice to copy to clipboard.
+:Category Resource Monitor
+
+:function RMHandleFanSpeeds
+:Synopsis Announces GPU and available system fan speeds in RPM and percentage. Press twice to copy to clipboard.
+:Category Resource Monitor

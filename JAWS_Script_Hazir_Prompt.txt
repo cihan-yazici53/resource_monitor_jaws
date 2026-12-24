@@ -1,0 +1,40 @@
+JAWS Script ve Evrensel Kurulum Kuralları (Zorunlu):
+
+Yeni bir JAWS script projesi başlatırken benim baştan tüm "başka bilgisayarda patlama" ihtimallerini kapatmam için doğrudan aşağıdaki metni kopyalayıp mesajının sonuna ekleyebilirsin:
+
+====================================================================
+KOPYALA-YAPIŞTIR HAZIR PROMPT ŞABLONU
+====================================================================
+
+JAWS Script ve Evrensel Kurulum Kuralları (Zorunlu):
+1. Tek Tıkla Evrensel Kurulum (ResourceMonitor tarzı C# GUI + CLI Kurulum Aracı):
+   - Kurulu tüm JAWS sürümlerini (2020–2027) ve tüm dil klasörlerini (enu, trk, vb.) Registry + AppData\Freedom Scientific\JAWS üzerinden otomatik algılasın.
+   - Kurulumdan önce mevcut DEFAULT.JSS, DEFAULT.jsb, DEFAULT.JKM ve DEFAULT.JSD dosyalarının ilk halini ayrı bir yedek klasörüne alsın; hata olursa otomatik geri alsın (rollback) ve temiz Kaldır (Uninstall) sunsun.
+   - Hedef dosyalardaki Salt Okunur (ReadOnly) özniteliklerini temizleyerek yazsın ve kaynak dosyaların kendi kodlamasını (UTF-8 BOM / ANSI) korusun.
+
+2. Başka Bilgisayarlarda Derleme Patlamasına Karşı 3 Kademeli Güvenlik:
+   - Hedefin kendi scompile.exe derleyicisiyle derlesin; JAWS dil klasörü aktif değilse geçici klasörde --dir=. ile shared/enu dosyalarını kopyalayıp (StageFallback) derlesin.
+   - Eski veya yerelleştirilmiş JAWS paketlerinde (trk gibi) 20.000 satırlık DEFAULT.JSS sabit hatası nedeniyle derleme başarısız olursa mevcut çalışan DEFAULT.jsb'yi zincirleme koruyarak (use sarmalayıcı .jsb) derlesin, kullanıcıya asla derleme hatası çıkartmasın.
+
+3. Çakışmasız Kısayol ve Temiz .JSD Yönetimi:
+   - Kısayolları DEFAULT.JKM içindeki 4 bölümün tamamına yazsın (Common Keys, Desktop Keys, Laptop Keys, Classic Laptop Keys) ve kurulumda kullanıcı tarafından değiştirilebilsin.
+   - DEFAULT.JSD güncellenirken yalnızca kendi yönetilen script bloklarını silsin, başlıkları (:SearchRank) yetim bırakmasın.
+
+4. JAWS 2020–2027 Uyumluluğu ve Yardımcı Uygulama Mimarisi:
+   - .jss dosyası sadece tüm JAWS 2020–2027 sürümlerinde ortak olan klasik JAWS Script sözdizimini kullansın; JSON/ağ/sistem işlemlerini harici tek C# (.NET Framework 4.x /platform:anycpu) arka plan servisine + NamedPipe yapısına taşısın (konsol penceresi açmadan WScript.Shell.Run(..., 0, true) ile konuşsun).
+   - JAWS IniReadString fonksiyonunun okuması gereken tüm .ini dosyaları mutlaka Windows ANSI (Encoding.Default, BOM'suz) kodlamasıyla yazılsın; asla UTF-16 BOM veya UTF-8 yazılmasın.
+   - Tüm metinler ekran okuyucu dostu olsun; yönetici yetkisi (UAC) gerektirmeyen standart kullanıcı yetkisiyle çalışsın.
+
+5. Teslim Öncesi Otomatik Sağlama Matrisi (Zorunlu Test):
+   - Projeyi bitirmeden önce gerçekçi "başka bilgisayar" senaryolarını (boş yeni profil, use satırı olmayan DEFAULT.JSS, UTF-8 BOM + Türkçe karakterli dosya, bozuk DEFAULT.JSD, salt okunur dosyalar, derlenemeyen eski Türkçe DEFAULT.JSS) simüle eden testleri ve --self-test kontrolünü çalıştırıp hepsinin 0 hatayla geçtiğini kanıtla.
+
+====================================================================
+BU PROMPT NEYİ ENGELLER?
+====================================================================
+- "JAWS'ı bozdu / açılışta hata verdi" sorununu: Eski Türkçe (trk) JAWS sürümlerindeki DEFAULT.JSS derleme hatalarını DEFAULT.jsb zincirlemesiyle aşar.
+- "Başka dildeki JAWS'ta çalışmıyor" sorununu: --dir=. ile ikincil dil klasörlerini hatasız derler.
+- "Kısayola basıyorum tepki yok" sorununu: Classic Laptop Keys dahil 4 .JKM bölümüne birden yazar ve önceden çakışan sistem kısayollarını ezer.
+- "Türkçe karakter / yazı boş geliyor" sorununu: IniReadString için .ini dosyalarını zorunlu olarak ANSI (Encoding.Default) yazar.
+- "JAWS 2020'de çalıştı, 2027'de çalışmadı" sorununu: JAWS sürümüne göre değişen yeni script fonksiyonları yerine her şeyi C# .exe + .ini köprüsüyle çözer.
+
+Not: Kuralların sohbetler arası kalıcı olarak hatırlanması için Antigravity sohbetinde /learn komutunu da kullanabilirsin.
